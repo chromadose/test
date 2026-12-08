@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home</title>
 <style>
-  :root { --bg:#f5f7f6; --ink:#1b2b3a; --muted:#5b6b78; --line:#d3dbd7; --accent:#2f5bea; --code:#1b2b3a; --code-ink:#d9e6df; }
+  :root { --bg:#f5f7f6; --ink:#1b2b3a; --muted:#5b6b78; --line:#d3dbd7; --accent:#2f5bea;  }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#121a22; --ink:#e8eef2; --muted:#93a3b0; --line:#2c3a46; --accent:#6f8cff; --code:#0b1118; }
+    :root { --bg:#121a22; --ink:#e8eef2; --muted:#93a3b0; --line:#2c3a46; --accent:#6f8cff; }
   }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.6; }
@@ -17,10 +17,8 @@
   main { max-width:640px; margin:0 auto; padding:56px 20px; }
   h1 { font-size:2.4rem; margin:0 0 12px; letter-spacing:-0.02em; }
   p { color:var(--muted); }
-  .btn, button { font:inherit; font-weight:600; cursor:pointer; display:inline-block; background:var(--accent); color:#fff; border:0; padding:10px 18px; border-radius:8px; text-decoration:none; }
-  pre { background:var(--code); color:var(--code-ink); padding:16px; border-radius:10px; overflow-x:auto; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.9rem; margin:16px 0; }
-  a:focus-visible, button:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
-  #status { margin-left:12px; color:var(--muted); }
+  .btn { font:inherit; font-weight:600; cursor:pointer; display:inline-block; background:var(--accent); color:#fff; border:0; padding:10px 18px; border-radius:8px; text-decoration:none; }
+  a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
   .page[hidden] { display:none; }
 </style>
 </head>
@@ -41,10 +39,8 @@
   <!-- SCRIPT PAGE -->
   <section class="page" id="script" hidden>
     <h1>Script</h1>
-    <p>Copy the line below. Replace the placeholder URL with the link to your own script.</p>
-    <pre id="code">loadstring(game:HttpGet("test bullshit"))()</pre>
-    <button id="copy">Copy script</button>
-    <span id="status" role="status" aria-live="polite"></span>
+    <p>The raw code lives on its own page. Replace the placeholder link below with the real one.</p>
+    <a class="btn" href="https://raw.githubusercontent.com/USER/REPO/main/script.lua">View raw code</a>
   </section>
 </main>
 
@@ -66,19 +62,6 @@
   window.addEventListener("hashchange", route);
   route();
 
-  // Copy button
-  document.getElementById("copy").addEventListener("click", function () {
-    var text = document.getElementById("code").textContent;
-    var status = document.getElementById("status");
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(
-        function () { status.textContent = "Copied"; },
-        function () { status.textContent = "Copy failed. Select the text and copy it manually."; }
-      );
-    } else {
-      status.textContent = "Copy isn’t available here. Select the text and copy it manually.";
-    }
-  });
 </script>
 </body>
 </html>
