@@ -1,1 +1,84 @@
-<!DOCTYPE html><html lang="en" data-ws-project="fd9a1cfe-f27e-4790-9ed5-e489cb38a2b4" data-ws-version="60" data-ws-last-published="2026-12-08T19:45:04.785Z"><head><link rel="stylesheet" type="text/css" href="/assets/static/app_generated_index-6937cd5a.Bpb57eCs.css"><meta charSet="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta property="og:url" content="https://url/"/><meta property="og:title" content="test"/><meta property="og:type" content="website"/><meta name="robots" content="noindex, nofollow"/><title>test</title></head><body class="w-element c1j3ue2f"><div class="w-element c1pp21hh cdvsx6a c17bxjno c1eolms3 czakp1v">this is a test.</div><script id="vike_pageContext" type="application/json">{"pageId":"\/pages\/index","routeParams":{},"data":{"url":"https:\/\/url\/","system":{"params":{},"search":{},"origin":"https:\/\/url","pathname":"\/"},"resources":{},"pageMeta":{"title":"test","description":"!undefined","excludePageFromSearch":true,"language":"!undefined","socialImageAssetName":"!undefined","socialImageUrl":"!undefined","status":"!undefined","redirect":"!undefined","content":"!undefined","custom":[]}}}</script><script id="vike_globalContext" type="application/json">{}</script><script src="/assets/entries/entry-server-routing.DEiZCcv6.js" type="module" async></script><link rel="modulepreload" href="/assets/entries/pages_index.BsdNfw2V.js" as="script" type="text/javascript"><link rel="modulepreload" href="/assets/chunks/chunk-BIi8Hhlr.js" as="script" type="text/javascript"></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home</title>
+<style>
+  :root { --bg:#f5f7f6; --ink:#1b2b3a; --muted:#5b6b78; --line:#d3dbd7; --accent:#2f5bea; --code:#1b2b3a; --code-ink:#d9e6df; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#121a22; --ink:#e8eef2; --muted:#93a3b0; --line:#2c3a46; --accent:#6f8cff; --code:#0b1118; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.6; }
+  nav { border-bottom:1px solid var(--line); padding:14px 20px; display:flex; gap:20px; }
+  nav a { color:var(--ink); text-decoration:none; font-weight:600; }
+  nav a[aria-current="page"] { color:var(--accent); }
+  main { max-width:640px; margin:0 auto; padding:56px 20px; }
+  h1 { font-size:2.4rem; margin:0 0 12px; letter-spacing:-0.02em; }
+  p { color:var(--muted); }
+  .btn, button { font:inherit; font-weight:600; cursor:pointer; display:inline-block; background:var(--accent); color:#fff; border:0; padding:10px 18px; border-radius:8px; text-decoration:none; }
+  pre { background:var(--code); color:var(--code-ink); padding:16px; border-radius:10px; overflow-x:auto; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.9rem; margin:16px 0; }
+  a:focus-visible, button:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  #status { margin-left:12px; color:var(--muted); }
+  .page[hidden] { display:none; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="#home" data-link="home">Home</a>
+  <a href="#script" data-link="script">Script</a>
+</nav>
+
+<main>
+  <!-- HOME PAGE -->
+  <section class="page" id="home">
+    <h1>Home</h1>
+    <p>This is the home page. It’s a test page, so replace this text with your own.</p>
+    <a class="btn" href="#script">Go to the script page</a>
+  </section>
+
+  <!-- SCRIPT PAGE -->
+  <section class="page" id="script" hidden>
+    <h1>Script</h1>
+    <p>Copy the line below. Replace the placeholder URL with the link to your own script.</p>
+    <pre id="code">loadstring(game:HttpGet("test bullshit"))()</pre>
+    <button id="copy">Copy script</button>
+    <span id="status" role="status" aria-live="polite"></span>
+  </section>
+</main>
+
+<script>
+  // Show the section matching the URL hash (#home or #script).
+  function route() {
+    var name = location.hash.replace("#", "") || "home";
+    if (!document.getElementById(name)) name = "home";
+
+    document.querySelectorAll(".page").forEach(function (p) {
+      p.hidden = p.id !== name;
+    });
+    document.querySelectorAll("[data-link]").forEach(function (a) {
+      if (a.dataset.link === name) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    document.title = name.charAt(0).toUpperCase() + name.slice(1);
+  }
+  window.addEventListener("hashchange", route);
+  route();
+
+  // Copy button
+  document.getElementById("copy").addEventListener("click", function () {
+    var text = document.getElementById("code").textContent;
+    var status = document.getElementById("status");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { status.textContent = "Copied"; },
+        function () { status.textContent = "Copy failed. Select the text and copy it manually."; }
+      );
+    } else {
+      status.textContent = "Copy isn’t available here. Select the text and copy it manually.";
+    }
+  });
+</script>
+</body>
+</html>
